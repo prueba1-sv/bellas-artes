@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Templo de las Bellas Artes</title>
+    <style>
+        /* --- ESTILOS GENERALES Y EXPRESIVOS --- */
+        :root {
+            --color-fondo: #fcfbf7;
+            --color-oscuro: #1a1a1a;
+            --color-primario: #8b263e; /* Rojo burdeos artístico */
+            --color-secundario: #d4af37; /* Dorado clásico */
+            --fuente-titulos: 'Playfair Display', Georgia, serif;
+            --fuente-cuerpo: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-oscuro);
+            font-family: var(--fuente-cuerpo);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            background-color: rgba(26, 26, 26, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-family: var(--fuente-titulos);
+            color: var(--color-secundario);
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-secundario);
+        }
+
+        /* --- SECCIÓN HERO --- */
+        #inicio {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        #inicio h1 {
+            font-family: var(--fuente-titulos);
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            color: var(--color-secundario);
+        }
+
+        #inicio p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-primario);
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #a7324f;
+            transform: translateY(-3px);
+        }
+
+        /* --- SECCIONES COMUNES --- */
+        section {
+            padding: 100px 20px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--fuente-titulos);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            color: var(--color-primario);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--color-secundario);
+            margin: 15px auto 0;
+        }
+
+        /* --- LAS ARTES (GRID) --- */
+        .artes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .arte-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .arte-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .arte-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .arte-info {
+            padding: 25px;
+        }
+
+        .arte-info h3 {
+            font-family: var(--fuente-titulos);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--color-oscuro);
+        }
+
+        .arte-info p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* --- GALERÍA EXPRESIVA --- */
+        .galeria-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .galeria-item {
+            flex: 1 1 300px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .galeria-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(139, 38, 62, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .galeria-item:hover .galeria-overlay {
+            opacity: 1;
+        }
+
+        /* --- CONTACTO / FOOTER --- */
+        #contacto {
+            background-color: var(--color-oscuro);
+            color: #fff;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        #contacto p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        footer {
+            background-color: #111;
+            color: #777;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            border-top: 1px solid #222;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            #inicio h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none; /* Simplificado para móviles */
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#inicio" class="logo">ARTIS</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#bellas-artes">Las Artes</a></li>
+                <li><a href="#galeria">Inspiración</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio">
+        <h1>La Belleza de la Expresión</h1>
+        <p>Un viaje sensorial a través de las disciplinas que definen, cuestionan y embellecen la experiencia humana.</p>
+        <a href="#bellas-artes" class="btn">Explorar las Artes</a>
+    </section>
+
+    <section id="bellas-artes">
+        <h2 class="section-title">Las Disciplinas Clásicas</h2>
+        <div class="artes-grid">
+            
+            <article class="arte-card">
+                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" alt="Pintura abstracta" class="arte-img">
+                <div class="arte-info">
+                    <h3>Pintura</h3>
+                    <p>La manifestación visual del color, las formas y las texturas sobre un lienzo. Desde el Renacimiento hasta el expresionismo contemporáneo.</p>
+                </div>
+            </article>
+
+            <article class="arte-card">
+                <img src="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&w=600&q=80" alt="Escultura clásica" class="arte-img">
+                <div class="arte-info">
+                    <h3>Escultura</h3>
+                    <p>El arte de moldear el espacio y la materia. Cincelando mármol, fundiendo bronce o tallando madera para dar vida a la tridimensionalidad.</p>
+                </div>
+            </article>
+
+            <article class="arte-card">
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Instrumento musical" class="arte-img">
+                <div class="arte-info">
+                    <h3>Música</h3>
+                    <p>El arte de organizar sensible y lógicamente una combinación coherente de sonidos y silencios utilizando los principios de melodía y armonía.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="galeria">
+        <h2 class="section-title">Inspiración Visual</h2>
+        <div class="galeria-flex">
+            
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=600&q=80" alt="Concierto de música clásica">
+                <div class="galeria-overlay">
+                    <div>
+                        <h3>Artes Escénicas</h3>
+                        <p>La danza y el teatro en perfecta armonía física.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=600&q=80" alt="Materiales de pintura">
+                <div class="galeria-overlay">
+                    <div>
+                        <h3>El Proceso Creativo</h3>
+                        <p>La magia ocurre en la mezcla de materiales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=600&q=80" alt="Arquitectura clásica">
+                <div class="galeria-overlay">
+                    <div>
+                        <h3>Arquitectura</h3>
+                        <p>Donde la belleza artística se encuentra con la funcionalidad.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2 class="section-title" style="color: var(--color-secundario);">Únete al Movimiento</h2>
+        <p>¿Eres artista, estudiante o simplemente un apasionado de la belleza? Queremos saber de ti.</p>
+        <a href="mailto:hola@tudominio.com" class="btn">Escríbenos un Correo</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ARTIS - Diseñado expresivamente para los amantes de las Bellas Artes.</p>
+    </footer>
+
+</body>
+</html>
